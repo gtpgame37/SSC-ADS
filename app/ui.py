@@ -42,6 +42,12 @@ LIGHT_VARS = """
   --bg-gradient: radial-gradient(circle at 50% 15%, #F8FCF9 0%, #EDF5EF 58%, #E4EFE7 100%);
   --pill-bg: #FFFFFF;
   --pill-border: rgba(37, 78, 59, 0.25);
+  --answer-pill-bg: #FFFFFF;
+  --answer-pill-hover-bg: #E9F0EA;
+  --answer-pill-text: #161D1A;
+  --answer-pill-active-bg: #254E3B;
+  --answer-pill-active-hover-bg: #3D6652;
+  --answer-pill-active-text: #FFFFFF;
 """
 
 DARK_VARS = """
@@ -58,6 +64,12 @@ DARK_VARS = """
   --bg-gradient: radial-gradient(circle at 50% 15%, #16261E 0%, #0E1712 60%, #09100C 100%);
   --pill-bg: #17261E;
   --pill-border: rgba(181, 226, 201, 0.25);
+  --answer-pill-bg: #FFFFFF;
+  --answer-pill-hover-bg: #E9F0EA;
+  --answer-pill-text: #161D1A;
+  --answer-pill-active-bg: #254E3B;
+  --answer-pill-active-hover-bg: #3D6652;
+  --answer-pill-active-text: #FFFFFF;
 """
 
 BASE_CSS = """
@@ -344,35 +356,64 @@ body.ssc-js-particles .ssc-spore { display: none; }
 [class*="st-key-card_presets"] [data-testid="stBaseButton-tertiary"]:hover { background: var(--surface-container); color: var(--on-surface); }
 
 /* ---- Answer pills ---------------------------------------------------------------- */
+[data-testid="stBaseButton-pills"],
+[data-testid="stBaseButton-pills"] *,
+button[kind="pills"],
+button[kind="pills"] *,
 [class*="st-key-card_"] button[kind*="pills"],
 [class*="st-key-card_"] button[kind*="pills"] *,
 [class*="st-key-card_"] [data-testid*="pills"] button,
 [class*="st-key-card_"] [data-testid*="pills"] button * {
-  color: #161D1A !important;
+  color: var(--answer-pill-text) !important;
 }
-
+[data-testid="stBaseButton-pills"],
+button[kind="pills"],
 [class*="st-key-card_"] button[kind*="pills"],
 [class*="st-key-card_"] [data-testid*="pills"] button {
   border-radius: 9999px !important;
-  background: #FFFFFF !important;
+  background: var(--answer-pill-bg) !important;
   border: 1px solid rgba(22, 29, 26, 0.18) !important;
   padding: 6px 16px !important;
   font-size: 14px !important;
   font-weight: 500 !important;
+  transition: all 140ms ease !important;
+}
+[data-testid="stBaseButton-pills"]:hover,
+button[kind="pills"]:hover,
+[class*="st-key-card_"] button[kind*="pills"]:hover,
+[class*="st-key-card_"] [data-testid*="pills"] button:hover {
+  background: var(--answer-pill-hover-bg) !important;
+  border-color: var(--primary) !important;
 }
 
+[data-testid="stBaseButton-pillsActive"],
+[data-testid="stBaseButton-pillsActive"] *,
+button[kind="pillsActive"],
+button[kind="pillsActive"] *,
 [class*="st-key-card_"] button[kind*="pillsActive"],
 [class*="st-key-card_"] button[kind*="pillsActive"] *,
 [class*="st-key-card_"] button[aria-pressed="true"],
 [class*="st-key-card_"] button[aria-pressed="true"] * {
-  color: #FFFFFF !important;
+  color: var(--answer-pill-active-text) !important;
 }
-
+[data-testid="stBaseButton-pillsActive"],
+button[kind="pillsActive"],
 [class*="st-key-card_"] button[kind*="pillsActive"],
 [class*="st-key-card_"] button[aria-pressed="true"] {
-  background: #254E3B !important;
-  border-color: #254E3B !important;
+  border-radius: 9999px !important;
+  background: var(--answer-pill-active-bg) !important;
+  border: 1px solid var(--answer-pill-active-bg) !important;
+  padding: 6px 16px !important;
+  font-size: 14px !important;
   font-weight: 600 !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22) !important;
+}
+[data-testid="stBaseButton-pillsActive"]:hover,
+button[kind="pillsActive"]:hover,
+[class*="st-key-card_"] button[kind*="pillsActive"]:hover,
+[class*="st-key-card_"] button[aria-pressed="true"]:hover {
+  background: var(--answer-pill-active-hover-bg) !important;
+  border-color: var(--answer-pill-active-hover-bg) !important;
 }
 
 /* ---- Progress: sticky card at the bottom of the viewport ------------------------- */
