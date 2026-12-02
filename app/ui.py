@@ -164,7 +164,22 @@ body.ssc-js-particles .ssc-spore { display: none; }
 .ssc-sep { border: 0; border-top: 1px solid var(--surface-container); margin: 8px 0 4px 0; }
 
 /* ---- Landing hero: tree, aura and cue ------------------------------------------- */
-.st-key-ssc_hero { min-height: 68vh; align-items: center; justify-content: center; text-align: center; gap: 0; animation: sscFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+.st-key-ssc_hero {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 68vh;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 0;
+  animation: sscFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.st-key-ssc_hero > div,
+.st-key-ssc_hero [data-testid="stElementContainer"],
+.st-key-ssc_hero [data-testid="stMarkdownContainer"] {
+  width: 100% !important;
+  text-align: center !important;
+}
 .st-key-ssc_test { gap: 1.5rem; animation: sscFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
 @keyframes sscFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -200,10 +215,10 @@ body.ssc-js-particles .ssc-spore { display: none; }
 .ssc-cue .material-symbols-outlined { font-size: 18px; }
 .st-key-tree_hero:hover .ssc-cue { background: var(--primary); color: #fff; }
 @keyframes sscBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-.ssc-hero-title { font-size: 36px; line-height: 44px; font-weight: 700; letter-spacing: -0.8px; color: var(--on-surface); max-width: 36rem; margin: 12px auto 12px auto; }
-.ssc-hero-lead { font-size: 16px; line-height: 26px; color: var(--on-surface-variant); max-width: 32rem; margin: 0 auto 28px auto; }
+.ssc-hero-title { font-size: 36px; line-height: 44px; font-weight: 700; letter-spacing: -0.8px; color: var(--on-surface); max-width: 36rem; margin: 12px auto 12px auto; text-align: center; }
+.ssc-hero-lead { font-size: 16px; line-height: 26px; color: var(--on-surface-variant); max-width: 34rem; margin: 0 auto 28px auto; text-align: center; }
 .ssc-hero-lead strong { color: var(--primary); font-weight: 600; }
-.ssc-chips { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+.ssc-chips { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; width: 100%; }
 .ssc-chip-soft { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-container); padding: 6px 12px; border-radius: 9999px; font-size: 12px; color: var(--on-surface-variant); }
 .ssc-chip-soft .material-symbols-outlined { font-size: 15px; color: var(--primary); }
 @media (max-width: 640px) {
