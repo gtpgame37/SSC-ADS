@@ -344,48 +344,35 @@ body.ssc-js-particles .ssc-spore { display: none; }
 [class*="st-key-card_presets"] [data-testid="stBaseButton-tertiary"]:hover { background: var(--surface-container); color: var(--on-surface); }
 
 /* ---- Answer pills ---------------------------------------------------------------- */
-[data-testid="stBaseButton-pills"],
-[data-testid="stBaseButton-pills"] *,
-button[kind="pills"],
-button[kind="pills"] * {
+[class*="st-key-card_"] button[kind*="pills"],
+[class*="st-key-card_"] button[kind*="pills"] *,
+[class*="st-key-card_"] [data-testid*="pills"] button,
+[class*="st-key-card_"] [data-testid*="pills"] button * {
   color: #161D1A !important;
 }
-[data-testid="stBaseButton-pills"],
-button[kind="pills"] {
+
+[class*="st-key-card_"] button[kind*="pills"],
+[class*="st-key-card_"] [data-testid*="pills"] button {
   border-radius: 9999px !important;
   background: #FFFFFF !important;
-  border: 1px solid rgba(22, 29, 26, 0.16) !important;
+  border: 1px solid rgba(22, 29, 26, 0.18) !important;
   padding: 6px 16px !important;
   font-size: 14px !important;
   font-weight: 500 !important;
-  transition: all 140ms ease !important;
-}
-[data-testid="stBaseButton-pills"]:hover,
-button[kind="pills"]:hover {
-  background: #E9F0EA !important;
-  border-color: var(--primary) !important;
 }
 
-[data-testid="stBaseButton-pillsActive"],
-[data-testid="stBaseButton-pillsActive"] *,
-button[kind="pillsActive"],
-button[kind="pillsActive"] * {
+[class*="st-key-card_"] button[kind*="pillsActive"],
+[class*="st-key-card_"] button[kind*="pillsActive"] *,
+[class*="st-key-card_"] button[aria-pressed="true"],
+[class*="st-key-card_"] button[aria-pressed="true"] * {
   color: #FFFFFF !important;
 }
-[data-testid="stBaseButton-pillsActive"],
-button[kind="pillsActive"] {
-  border-radius: 9999px !important;
+
+[class*="st-key-card_"] button[kind*="pillsActive"],
+[class*="st-key-card_"] button[aria-pressed="true"] {
   background: #254E3B !important;
-  border: 1px solid #254E3B !important;
-  padding: 6px 16px !important;
-  font-size: 14px !important;
+  border-color: #254E3B !important;
   font-weight: 600 !important;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22) !important;
-}
-[data-testid="stBaseButton-pillsActive"]:hover,
-button[kind="pillsActive"]:hover {
-  background: #3D6652 !important;
-  border-color: #3D6652 !important;
 }
 
 /* ---- Progress: sticky card at the bottom of the viewport ------------------------- */
