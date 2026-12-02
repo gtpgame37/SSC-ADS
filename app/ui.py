@@ -345,43 +345,37 @@ body.ssc-js-particles .ssc-spore { display: none; }
 
 /* ---- Answer pills ---------------------------------------------------------------- */
 [data-testid="stBaseButton-pills"],
+[data-testid="stBaseButton-pills"] *,
 button[kind="pills"],
-[data-testid="stPills"] button[kind="pills"],
-[data-testid="stPills"] [data-testid="stBaseButton-pills"] {
+button[kind="pills"] * {
+  color: #161D1A !important;
+}
+[data-testid="stBaseButton-pills"],
+button[kind="pills"] {
   border-radius: 9999px !important;
   background: #FFFFFF !important;
-  color: #161D1A !important;
   border: 1px solid rgba(22, 29, 26, 0.16) !important;
   padding: 6px 16px !important;
   font-size: 14px !important;
   font-weight: 500 !important;
   transition: all 140ms ease !important;
 }
-[data-testid="stBaseButton-pills"] p,
-[data-testid="stBaseButton-pills"] span,
-[data-testid="stBaseButton-pills"] div,
-button[kind="pills"] p,
-button[kind="pills"] span,
-button[kind="pills"] div {
-  color: #161D1A !important;
-  font-weight: 500 !important;
-}
 [data-testid="stBaseButton-pills"]:hover,
 button[kind="pills"]:hover {
   background: #E9F0EA !important;
-  color: #161D1A !important;
   border-color: var(--primary) !important;
 }
 
 [data-testid="stBaseButton-pillsActive"],
+[data-testid="stBaseButton-pillsActive"] *,
 button[kind="pillsActive"],
-[data-testid="stPills"] button[kind="pillsActive"],
-[data-testid="stPills"] [data-testid="stBaseButton-pillsActive"],
-[data-testid="stPills"] button[aria-pressed="true"],
-[data-testid="stPills"] button[aria-checked="true"] {
+button[kind="pillsActive"] * {
+  color: #FFFFFF !important;
+}
+[data-testid="stBaseButton-pillsActive"],
+button[kind="pillsActive"] {
   border-radius: 9999px !important;
   background: #254E3B !important;
-  color: #FFFFFF !important;
   border: 1px solid #254E3B !important;
   padding: 6px 16px !important;
   font-size: 14px !important;
@@ -389,27 +383,9 @@ button[kind="pillsActive"],
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22) !important;
 }
 [data-testid="stBaseButton-pillsActive"]:hover,
-button[kind="pillsActive"]:hover,
-[data-testid="stPills"] button[aria-pressed="true"]:hover,
-[data-testid="stPills"] button[aria-checked="true"]:hover {
+button[kind="pillsActive"]:hover {
   background: #3D6652 !important;
   border-color: #3D6652 !important;
-  color: #FFFFFF !important;
-}
-[data-testid="stBaseButton-pillsActive"] p,
-[data-testid="stBaseButton-pillsActive"] span,
-[data-testid="stBaseButton-pillsActive"] div,
-button[kind="pillsActive"] p,
-button[kind="pillsActive"] span,
-button[kind="pillsActive"] div,
-[data-testid="stPills"] button[aria-pressed="true"] p,
-[data-testid="stPills"] button[aria-pressed="true"] span,
-[data-testid="stPills"] button[aria-pressed="true"] div,
-[data-testid="stPills"] button[aria-checked="true"] p,
-[data-testid="stPills"] button[aria-checked="true"] span,
-[data-testid="stPills"] button[aria-checked="true"] div {
-  color: #FFFFFF !important;
-  font-weight: 600 !important;
 }
 
 /* ---- Progress: sticky card at the bottom of the viewport ------------------------- */
