@@ -502,15 +502,6 @@ SVG_ICONS = {
         '<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/>'
         '<rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>'
     ),
-    "moon_outline": (
-        '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
-        '<path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z"/></svg>'
-    ),
-    "sun_outline": (
-        '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
-        '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>'
-        '<path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
-    ),
 }
 
 
@@ -571,4 +562,138 @@ PARTICLES_JS = """
     if (win.__sscParticles) {
       try {
         win.cancelAnimationFrame(win.__sscParticles.raf);
-        win.removeEventListener('resize', win
+        win.removeEventListener('resize', win.__sscParticles.onResize);
+      } catch (e) {}
+      var stale = doc.getElementById('ssc-particles');
+      if (stale && stale.parentNode) stale.parentNode.removeChild(stale);
+    }
+    var canvas = doc.createElement('canvas');
+    canvas.id = 'ssc-particles';
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:0;';
+    doc.body.appendChild(canvas);
+    var ctx = canvas.getContext('2d');
+    var dpr = Math.min(win.devicePixelRatio || 1, 2);
+    var w = 0, h = 0;
+    function resize() {
+      w = win.innerWidth; h = win.innerHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    var count = w < 640 ? 24 : 38;
+    var particles = [];
+    for (var i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * w, y: Math.random() * h,
+        r: 2.2 + Math.random() * 4.2,
+        dx: (Math.random() - 0.5) * 0.35, dy: -0.22 - Math.random() * 0.38,
+        alpha: 0.14 + Math.random() * 0.24,
+        isLeaf: Math.random() > 0.55,
+        angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.015
+      });
+    }
+    var state = { raf: 0, onResize: resize };
+    win.__sscParticles = state;
+    win.addEventListener('resize', resize);
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        p.x += p.dx; p.y += p.dy; p.angle += p.spin;
+        if (p.y < -15) { p.y = h + 15; p.x = Math.random() * w; }
+        if (p.x < -15) p.x = w + 15;
+        if (p.x > w + 15) p.x = -15;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.fillStyle = 'rgba(111, 207, 151, ' + (p.alpha * 0.85) + ')';
+        ctx.beginPath();
+        if (p.isLeaf) ctx.ellipse(0, 0, p.r * 1.4, p.r * 0.7, 0, 0, Math.PI * 2);
+        else ctx.arc(0, 0, p.r * 0.85, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      state.raf = win.requestAnimationFrame(frame);
+    }
+    frame();
+    doc.body.classList.add('ssc-js-particles');
+  }
+
+  var parentWin;
+  try { parentWin = window.parent; void parentWin.document.body; } catch (e) { return; }
+  try {
+    var tag = parentWin.document.createElement('script');
+    tag.textContent = '(' + main.toString() + ')(window);';
+    parentWin.document.head.appendChild(tag);
+  } catch (e) {
+    main(parentWin);
+  }
+})();
+</script>
+"""
+
+
+def _fallback_spores() -> str:
+    """A handful of CSS-animated dots in the background, used when JS canvas is inactive."""
+    rng = random.Random(7)
+    spans = []
+    for _ in range(16):
+        size = rng.uniform(5, 11)
+        leaf = " leaf" if rng.random() > 0.55 else ""
+        spans.append(
+            f'<span class="ssc-spore{leaf}" style="left:{rng.uniform(0, 98):.1f}%;width:{size * (1.6 if leaf else 1):.1f}px;'
+            f'height:{size:.1f}px;animation-duration:{rng.uniform(22, 44):.1f}s;'
+            f'animation-delay:-{rng.uniform(0, 40):.1f}s"></span>'
+        )
+    return "".join(spans)
+
+
+def render_particles() -> None:
+    """Start the ambient floating particles strictly in the background."""
+    with st.container(key="ssc_fx"):
+        st.markdown(_fallback_spores(), unsafe_allow_html=True)
+        try:
+            st.iframe(html=PARTICLES_JS, height=1)
+        except Exception:
+            try:
+                from streamlit.components.v1 import html as component_html
+
+                component_html(PARTICLES_JS, height=0)
+            except Exception:
+                pass
+
+
+# --------------------------------------------------------------------------------------
+# Top navigation bar
+# --------------------------------------------------------------------------------------
+def render_topnav(pages: list, current) -> None:
+    """Frosted top bar: brand on the left, page pills + light/dark icon on the right."""
+    theme = get_theme()
+    mode_icon = "🌙" if theme == "light" else "☀️"
+    mode_help = "Switch to Dark Mode" if theme == "light" else "Switch to Light Mode"
+
+    with st.container(key="topnav"):
+        st.markdown(
+            '<div class="ssc-brand"><span class="ssc-brand-dot">' + icon("eco", 18) + "</span>"
+            '<div class="ssc-brand-text"><span class="ssc-brand-name">Student Stress Check</span>'
+            '<span class="ssc-brand-sub">Wellbeing &amp; Reflection Tool</span></div></div>',
+            unsafe_allow_html=True,
+        )
+        with st.container(key="navpills"):
+            for page in pages:
+                st.page_link(page, label=page.title)
+        with st.container(key="theme_toggle"):
+            st.button(mode_icon, on_click=toggle_theme, key="ssc_theme_btn", help=mode_help)
+
+    active_bg = "#6FCF97" if theme == "dark" else "#254E3B"
+    active_fg = "#0B1F15" if theme == "dark" else "#FFFFFF"
+    path = (getattr(current, "url_path", "") or "").strip("/")
+    suffix = f"/{path}" if path else "/"
+    st.markdown(
+        "<style>.st-key-navpills a[data-testid=\"stPageLink-NavLink\"][href$=\"" + suffix + "\"]"
+        f"{{background:{active_bg};box-shadow:0 1px 3px rgba(22,29,26,.18)}}"
+        ".st-key-navpills a[data-testid=\"stPageLink-NavLink\"][href$=\"" + suffix + "\"] *"
+        f"{{color:{active_fg} !important;font-weight:600}}</style>",
+        unsafe_allow_html=True,
+    )
