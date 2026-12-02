@@ -344,11 +344,64 @@ body.ssc-js-particles .ssc-spore { display: none; }
 [class*="st-key-card_presets"] [data-testid="stBaseButton-tertiary"]:hover { background: var(--surface-container); color: var(--on-surface); }
 
 /* ---- Answer pills ---------------------------------------------------------------- */
-[data-testid="stBaseButton-pills"], button[kind="pills"] { border-radius: 9999px; background: var(--surface-container); color: var(--on-surface-variant); border: 1px solid transparent; padding: 6px 16px; font-size: 14px; font-weight: 500; transition: all 140ms ease; }
-[data-testid="stBaseButton-pills"]:hover, button[kind="pills"]:hover { background: var(--surface-high); color: var(--on-surface); }
-[data-testid="stBaseButton-pillsActive"], button[kind="pillsActive"] { border-radius: 9999px; background: var(--primary) !important; color: var(--on-primary) !important; border: 1px solid transparent !important; padding: 6px 16px; font-size: 14px; font-weight: 500; box-shadow: 0 3px 10px rgba(37, 78, 59, 0.22); }
-[data-testid="stBaseButton-pillsActive"]:hover, button[kind="pillsActive"]:hover { background: var(--primary-container) !important; }
-[data-testid="stBaseButton-pillsActive"] p, [data-testid="stBaseButton-pillsActive"] span, button[kind="pillsActive"] p, button[kind="pillsActive"] span { color: var(--on-primary) !important; }
+[data-testid="stBaseButton-pills"],
+button[kind="pills"],
+[data-testid="stPills"] button[kind="pills"],
+[data-testid="stPills"] [data-testid="stBaseButton-pills"] {
+  border-radius: 9999px !important;
+  background: var(--surface-container) !important;
+  color: var(--on-surface) !important;
+  border: 1px solid var(--card-border) !important;
+  padding: 6px 16px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  transition: all 140ms ease !important;
+}
+[data-testid="stBaseButton-pills"] p,
+[data-testid="stBaseButton-pills"] span,
+button[kind="pills"] p,
+button[kind="pills"] span {
+  color: var(--on-surface) !important;
+}
+[data-testid="stBaseButton-pills"]:hover,
+button[kind="pills"]:hover {
+  background: var(--surface-high) !important;
+  border-color: var(--primary) !important;
+}
+
+[data-testid="stBaseButton-pillsActive"],
+button[kind="pillsActive"],
+[data-testid="stPills"] button[kind="pillsActive"],
+[data-testid="stPills"] [data-testid="stBaseButton-pillsActive"],
+[data-testid="stPills"] button[aria-pressed="true"],
+[data-testid="stPills"] button[aria-checked="true"] {
+  border-radius: 9999px !important;
+  background: var(--primary) !important;
+  color: var(--on-primary) !important;
+  border: 1px solid var(--primary) !important;
+  padding: 6px 16px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22) !important;
+}
+[data-testid="stBaseButton-pillsActive"]:hover,
+button[kind="pillsActive"]:hover,
+[data-testid="stPills"] button[aria-pressed="true"]:hover,
+[data-testid="stPills"] button[aria-checked="true"]:hover {
+  background: var(--on-primary-container) !important;
+  border-color: var(--on-primary-container) !important;
+}
+[data-testid="stBaseButton-pillsActive"] p,
+[data-testid="stBaseButton-pillsActive"] span,
+button[kind="pillsActive"] p,
+button[kind="pillsActive"] span,
+[data-testid="stPills"] button[aria-pressed="true"] p,
+[data-testid="stPills"] button[aria-pressed="true"] span,
+[data-testid="stPills"] button[aria-checked="true"] p,
+[data-testid="stPills"] button[aria-checked="true"] span {
+  color: var(--on-primary) !important;
+  font-weight: 600 !important;
+}
 
 /* ---- Progress: sticky card at the bottom of the viewport ------------------------- */
 .st-key-card_progress,
