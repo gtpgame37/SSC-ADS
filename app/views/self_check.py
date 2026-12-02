@@ -102,21 +102,25 @@ def clear_button(col) -> None:
 
 # ---- Landing: the tree is the way in --------------------------------------------------
 if not st.session_state.get("ssc_started", False):
-    with st.container(key="ssc_hero"):
-        # The tree and its cue are one big invisible button (see tree_hero in ui.py).
-        with st.container(key="tree_hero"):
-            st.markdown(tree_html(), unsafe_allow_html=True)
-            st.button("Begin your stress check", key="tree_start", on_click=start_check)
-        st.markdown(
-            '<h1 class="ssc-hero-title">Take a breath. Check in with your mind.</h1>'
-            '<p class="ssc-hero-lead">A quiet, 2-minute reflection across 15 everyday university moments, '
-            f"compared privately against <strong>{ref['n_respondents']} surveyed students</strong>. "
-            "Nothing is saved.</p>"
-            '<div class="ssc-chips"><span class="ssc-chip-soft">' + icon("lock", 15)
-            + "Answers are not stored</span>"
-            '<span class="ssc-chip-soft">' + icon("schedule", 15) + "15 quick statements</span></div>",
-            unsafe_allow_html=True,
-        )
+    st.markdown(
+        '<div class="ssc-hero-wrap">'
+        + tree_html()
+        + '<h1 class="ssc-hero-title">Take a breath. Check in with your mind.</h1>'
+        + '<p class="ssc-hero-lead">A quiet, 2-minute reflection across 15 everyday university moments, '
+        + f"compared privately against <strong>{ref['n_respondents']} surveyed students</strong>. "
+        + "Nothing is saved.</p></div>",
+        unsafe_allow_html=True,
+    )
+    _, btn_col, _ = st.columns([2, 3, 2])
+    with btn_col:
+        with st.container(key="tree_start_btn"):
+            st.button("Begin Stress Check", key="tree_start", on_click=start_check, use_container_width=True)
+    st.markdown(
+        '<div class="ssc-chips"><span class="ssc-chip-soft">' + icon("lock", 15)
+        + "Answers are not stored</span>"
+        '<span class="ssc-chip-soft">' + icon("schedule", 15) + "15 quick statements</span></div>',
+        unsafe_allow_html=True,
+    )
     st.stop()
 
 # ---- Self-check ---------------------------------------------------------------------
