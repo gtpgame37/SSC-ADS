@@ -2,11 +2,10 @@
 import streamlit as st
 
 from src.scoring import load_reference
-from ui import card_head
+from ui import esc, icon
 
-# Optional: fill these in before deploying. Empty values are not shown.
-GROUP_NAME = ""
-REPO_URL = ""
+GROUP_NAME = "Ground Truth Projections"
+REPO_URL = "https://github.com/gtpgame37/SSC-ADS"
 
 try:
     n = load_reference()["n_respondents"]
@@ -14,90 +13,67 @@ except FileNotFoundError:
     n = 610
 
 st.markdown(
-    '<h1 class="ssc-h1">About</h1>'
-    '<p class="ssc-lead">Background on this project, the survey behind it, and how to use it responsibly.</p>',
+    '<h1 class="ssc-h1">About Student Stress Check</h1>'
+    '<p class="ssc-lead">Background on this project, the survey behind it, and how to use it '
+    "responsibly.</p>",
     unsafe_allow_html=True,
 )
 
-with st.container(key="card_about_what"):
-    st.markdown(card_head("spa", "What is this?"), unsafe_allow_html=True)
-    st.write(
-        "Student Stress Check turns a published survey of university students into two simple "
-        "tools: a **self-check for students** and an **insights page for guidance counselors**. "
-        "It was built as an applied data science group project."
-    )
-    st.markdown(
-        "- **Self-Check** (home page): answer 15 short statements and see how your "
-        "answers compare with surveyed students.\n"
-        "- **Campus Insights:** see how stress differs between groups of students, for example by "
-        "gender, age group or stage of study."
-    )
+cards = [
+    (
+        "spa",
+        "What is this?",
+        "<p>Student Stress Check turns a published survey of university students into two simple "
+        "tools: a <strong>self-check for students</strong> and an <strong>insights page for "
+        "guidance counselors</strong>.</p>"
+        "<ul><li><strong>Self-Check:</strong> answer 15 short statements and compare your scores "
+        "with surveyed students.</li>"
+        "<li><strong>Campus Insights:</strong> explore stress patterns across student groups such "
+        "as gender, age group, and stage of study.</li></ul>",
+    ),
+    (
+        "dataset",
+        "Where does the data come from?",
+        f"<p>{n} university students took part in a survey at the University of Anbar, Iraq, "
+        "rating 15 statements from <em>Never</em> to <em>Always</em> alongside demographic details.</p>"
+        "<p><strong>Source:</strong> Hussen, F. M., Ibrahim, H. M., &amp; Nafea, A. A. (2026). "
+        "<em>Student Psychological Stress Survey Dataset (University of Anbar, Iraq)</em>, Version 2. "
+        "Mendeley Data. DOI: <code>10.17632/428whwsk6c.2</code>.</p>",
+    ),
+    (
+        "calculate",
+        "How does the Student Stress Check work?",
+        "<p>Survey responses are summarized into three stress profiles (<strong>Lower</strong>, "
+        "<strong>Moderate</strong>, and <strong>Higher</strong>) and four everyday domains "
+        "(<strong>Exams &amp; sleep</strong>, <strong>Studying</strong>, <strong>Money</strong>, and "
+        "<strong>Friends &amp; campus life</strong>). Your 15 answers are matched to the closest "
+        "profile using Euclidean distance, and each domain shows your percentile standing against "
+        "the surveyed cohort.</p>",
+    ),
+    (
+        "info",
+        "What it cannot do",
+        "<ul><li>Not a medical, clinical, or psychological diagnosis.</li>"
+        "<li>Does not predict future mental health or academic outcomes.</li>"
+        "<li>Reflects one university sample and should not label or judge any student.</li></ul>",
+    ),
+    (
+        "verified_user",
+        "Your privacy &amp; support",
+        "<p>Your check-in answers stay in your active session and are not stored or logged. "
+        "If campus pressure feels heavy, reach out to your campus guidance office, a trusted "
+        "mentor, or a local support helpline.</p>"
+        f"<p><strong>Team:</strong> {esc(GROUP_NAME)} · "
+        f'<a href="{esc(REPO_URL)}" target="_blank">GitHub Repository</a></p>',
+    ),
+]
 
-with st.container(key="card_about_data"):
-    st.markdown(card_head("dataset", "Where does the data come from?"), unsafe_allow_html=True)
-    st.write(
-        f"{n} university students took part in a survey at the University of Anbar, Iraq. They "
-        "rated 15 statements from *Never* to *Always* and shared their gender, age, marital status "
-        "and stage of study."
-    )
+for icon_name, title_txt, body_html in cards:
     st.markdown(
-        "**Source:** Hussen, F. M., Ibrahim, H. M., & Nafea, A. A. (2026). *Student Psychological "
-        "Stress Survey Dataset (University of Anbar, Iraq)*, Version 2. Mendeley Data. "
-        "[https://doi.org/10.17632/428whwsk6c.2](https://doi.org/10.17632/428whwsk6c.2)"
+        '<div style="background:#FFFFFF;border-radius:20px;padding:24px;box-shadow:0 2px 12px rgba(22,29,26,0.04);margin-top:16px;">'
+        '<div class="ssc-card-head" style="margin-bottom:8px;">'
+        f'<span class="ssc-icon-circle">{icon(icon_name)}</span>'
+        f'<h2 class="ssc-headline-md">{esc(title_txt)}</h2></div>'
+        f'<div class="ssc-sub" style="color:#414944;">{body_html}</div></div>',
+        unsafe_allow_html=True,
     )
-    st.caption("The dataset is used under its published licence. See the dataset page for the terms.")
-
-with st.container(key="card_about_how"):
-    st.markdown(card_head("calculate", "How does the Student Stress Check work?"), unsafe_allow_html=True)
-    st.markdown(
-        "1. You answer 15 statements.\n"
-        "2. The statements are grouped into four areas: **Exams & sleep**, **Studying**, "
-        "**Money** and **Friends & campus life**. The grouping comes from how students' answers "
-        "moved together in the survey. Your score in an area is the average of its statements.\n"
-        "3. Your answers are compared with the average answers of three groups of surveyed "
-        "students (Lower, Moderate and Higher stress), and you are matched to the closest one.\n"
-        "4. For each area we show where your score sits among surveyed students, for example "
-        "\"higher than about 80% of surveyed students\"."
-    )
-    st.write(
-        "The three groups come from the survey authors' clustering of similar answers. In our own "
-        "checks they were not sharply separated, so think of them as convenient segments of a "
-        "continuum, not distinct types of people."
-    )
-
-with st.container(key="card_about_limits"):
-    st.markdown(card_head("info", "What it cannot do", warm=True), unsafe_allow_html=True)
-    st.markdown(
-        "- It is **not a diagnosis** and cannot tell you whether you need help.\n"
-        "- It does **not predict** how you will feel or perform in the future.\n"
-        "- It compares you with students from **one university**. Students at other schools or in "
-        "other countries may answer differently.\n"
-        "- Answers in the survey were **self-reported**.\n"
-        "- It should **not be used to label or judge** any student."
-    )
-
-with st.container(key="card_about_privacy"):
-    st.markdown(card_head("verified_user", "Your privacy"), unsafe_allow_html=True)
-    st.markdown(
-        "- Your answers are used only while you are on the page. This app does **not store** them.\n"
-        "- There is no login, and nothing you enter is uploaded or shared.\n"
-        "- The service that hosts the app may record ordinary technical information, such as "
-        "page visits."
-    )
-
-with st.container(key="card_about_support"):
-    st.markdown(card_head("support_agent", "If you need support"), unsafe_allow_html=True)
-    st.markdown(
-        "- Talk with a guidance counselor or your campus support services.\n"
-        "- Share how you feel with someone you trust, such as a friend, family member or teacher.\n"
-        "- If you ever feel unsafe or think about harming yourself, contact your local emergency "
-        "number or a crisis line right away."
-    )
-
-with st.container(key="card_about_project"):
-    st.markdown(card_head("groups", "About the project"), unsafe_allow_html=True)
-    st.write("Built as an applied data science group project using Python and Streamlit.")
-    if GROUP_NAME:
-        st.write(f"**Group:** {GROUP_NAME}")
-    if REPO_URL:
-        st.markdown(f"**Source code:** [{REPO_URL}]({REPO_URL})")
