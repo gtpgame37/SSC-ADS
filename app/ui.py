@@ -39,18 +39,25 @@ html, body, .stApp, [data-testid="stAppViewContainer"] { font-family: 'Inter', -
   direction: ltr; vertical-align: middle; font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased;
 }
 
-/* ---- Atmosphere: gradient backdrop; particles sit between it and the content ----- */
+/* ---- Atmosphere: gradient backdrop; particles stay strictly in the background ----- */
 html { background: radial-gradient(circle at 50% 15%, #F8FCF9 0%, #EDF5EF 58%, #E4EFE7 100%) fixed; min-height: 100vh; }
 body { background: transparent; }
-.stApp { background: transparent !important; position: relative; z-index: 1; }
-[data-testid="stAppViewContainer"], [data-testid="stMain"], [data-testid="stBottom"],
-[data-testid="stBottomBlockContainer"] { background: transparent !important; }
+.stApp { background: transparent !important; position: relative; z-index: 5; }
+[data-testid="stAppViewContainer"], [data-testid="stMain"], [data-testid="stMainBlockContainer"],
+[data-testid="stBottom"], [data-testid="stBottomBlockContainer"] {
+  position: relative;
+  z-index: 5;
+  background: transparent !important;
+}
 header[data-testid="stHeader"], [data-testid="stDecoration"] { display: none !important; }
 [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"] { display: none !important; }
 
-/* CSS-only particles: shown only if the canvas script cannot run (it adds .ssc-js-particles to <body>) */
-.ssc-spore { position: fixed; bottom: -20px; z-index: -1; border-radius: 50%; background: rgba(61, 102, 82, 0.22);
-  pointer-events: none; animation: sscFloat linear infinite; }
+/* CSS-only background particles: always behind main content, never intercept clicks */
+.ssc-spore {
+  position: fixed; bottom: -20px; z-index: 0; border-radius: 50%;
+  background: rgba(61, 102, 82, 0.22); pointer-events: none !important;
+  animation: sscFloat linear infinite;
+}
 .ssc-spore.leaf { border-radius: 70% 30% 70% 30%; }
 body.ssc-js-particles .ssc-spore { display: none; }
 @keyframes sscFloat {
@@ -59,7 +66,24 @@ body.ssc-js-particles .ssc-spore { display: none; }
   90%  { opacity: 1; }
   100% { transform: translate3d(40px, -112vh, 0) rotate(240deg); opacity: 0; }
 }
-.st-key-ssc_fx { position: absolute; height: 0; width: 0; margin: 0; padding: 0; }
+.st-key-ssc_fx,
+[data-testid="stLayoutWrapper"]:has(> .st-key-ssc_fx),
+[data-testid="stElementContainer"]:has(> .st-key-ssc_fx),
+.st-key-ssc_fx iframe {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
 
 /* ---- Page frame ----------------------------------------------------------------- */
 [data-testid="stMainBlockContainer"], .block-container { max-width: 56rem; padding: 6rem 1.5rem 4rem 1.5rem; }
@@ -333,11 +357,8 @@ def tree_html() -> str:
 
 
 # --------------------------------------------------------------------------------------
-# Floating particles: always on, no toggle
+# Floating particles: always on in the background, no toggle
 # --------------------------------------------------------------------------------------
-# The script is copied into the parent page so the canvas outlives the (zero-height) component
-# iframe and keeps animating while the user moves between pages. Streamlit strips <script> from
-# st.markdown, which is why this goes through a component.
 PARTICLES_JS = """
 <script>
 (function () {
@@ -419,7 +440,7 @@ PARTICLES_JS = """
 
 
 def _fallback_spores() -> str:
-    """A handful of CSS-animated dots, used only when the canvas script cannot run."""
+    """A handful of CSS-animated dots in the background, used when JS canvas is inactive."""
     rng = random.Random(7)
     spans = []
     for _ in range(16):
@@ -434,15 +455,18 @@ def _fallback_spores() -> str:
 
 
 def render_particles() -> None:
-    """Start the ambient floating particles (continuous, no on/off control)."""
+    """Start the ambient floating particles strictly in the background."""
     with st.container(key="ssc_fx"):
         st.markdown(_fallback_spores(), unsafe_allow_html=True)
         try:
-            from streamlit.components.v1 import html as component_html
+            st.iframe(html=PARTICLES_JS, height=1)
+        except Exception:
+            try:
+                from streamlit.components.v1 import html as component_html
 
-            component_html(PARTICLES_JS, height=0)
-        except Exception:  # the CSS fallback above keeps the particles going
-            pass
+                component_html(PARTICLES_JS, height=0)
+            except Exception:
+                pass
 
 
 # --------------------------------------------------------------------------------------
@@ -461,7 +485,6 @@ def render_topnav(pages: list, current) -> None:
             for page in pages:
                 st.page_link(page, label=page.title)
 
-    # Belt and braces for the active pill, in case a Streamlit version omits aria-current.
     path = (getattr(current, "url_path", "") or "").strip("/")
     suffix = f"/{path}" if path else "/"
     st.markdown(
