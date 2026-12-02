@@ -349,9 +349,9 @@ button[kind="pills"],
 [data-testid="stPills"] button[kind="pills"],
 [data-testid="stPills"] [data-testid="stBaseButton-pills"] {
   border-radius: 9999px !important;
-  background: var(--surface-container) !important;
-  color: var(--on-surface) !important;
-  border: 1px solid var(--card-border) !important;
+  background: #FFFFFF !important;
+  color: #161D1A !important;
+  border: 1px solid rgba(22, 29, 26, 0.16) !important;
   padding: 6px 16px !important;
   font-size: 14px !important;
   font-weight: 500 !important;
@@ -359,13 +359,17 @@ button[kind="pills"],
 }
 [data-testid="stBaseButton-pills"] p,
 [data-testid="stBaseButton-pills"] span,
+[data-testid="stBaseButton-pills"] div,
 button[kind="pills"] p,
-button[kind="pills"] span {
-  color: var(--on-surface) !important;
+button[kind="pills"] span,
+button[kind="pills"] div {
+  color: #161D1A !important;
+  font-weight: 500 !important;
 }
 [data-testid="stBaseButton-pills"]:hover,
 button[kind="pills"]:hover {
-  background: var(--surface-high) !important;
+  background: #E9F0EA !important;
+  color: #161D1A !important;
   border-color: var(--primary) !important;
 }
 
@@ -376,9 +380,9 @@ button[kind="pillsActive"],
 [data-testid="stPills"] button[aria-pressed="true"],
 [data-testid="stPills"] button[aria-checked="true"] {
   border-radius: 9999px !important;
-  background: var(--primary) !important;
-  color: var(--on-primary) !important;
-  border: 1px solid var(--primary) !important;
+  background: #254E3B !important;
+  color: #FFFFFF !important;
+  border: 1px solid #254E3B !important;
   padding: 6px 16px !important;
   font-size: 14px !important;
   font-weight: 600 !important;
@@ -388,18 +392,23 @@ button[kind="pillsActive"],
 button[kind="pillsActive"]:hover,
 [data-testid="stPills"] button[aria-pressed="true"]:hover,
 [data-testid="stPills"] button[aria-checked="true"]:hover {
-  background: var(--on-primary-container) !important;
-  border-color: var(--on-primary-container) !important;
+  background: #3D6652 !important;
+  border-color: #3D6652 !important;
+  color: #FFFFFF !important;
 }
 [data-testid="stBaseButton-pillsActive"] p,
 [data-testid="stBaseButton-pillsActive"] span,
+[data-testid="stBaseButton-pillsActive"] div,
 button[kind="pillsActive"] p,
 button[kind="pillsActive"] span,
+button[kind="pillsActive"] div,
 [data-testid="stPills"] button[aria-pressed="true"] p,
 [data-testid="stPills"] button[aria-pressed="true"] span,
+[data-testid="stPills"] button[aria-pressed="true"] div,
 [data-testid="stPills"] button[aria-checked="true"] p,
-[data-testid="stPills"] button[aria-checked="true"] span {
-  color: var(--on-primary) !important;
+[data-testid="stPills"] button[aria-checked="true"] span,
+[data-testid="stPills"] button[aria-checked="true"] div {
+  color: #FFFFFF !important;
   font-weight: 600 !important;
 }
 
