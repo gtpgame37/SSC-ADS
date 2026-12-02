@@ -35,6 +35,7 @@ LIGHT_VARS = """
   --surface: #F4FBF6; --surface-lowest: #FFFFFF; --surface-low: #EFF5F0; --surface-container: #E9F0EA;
   --surface-high: #E3EAE5; --surface-highest: #DDE4DF; --on-surface: #161D1A;
   --on-surface-variant: #414944; --outline-variant: #C1C8C2;
+  --icon-outline: #161D1A;
   --card-border: rgba(37, 78, 59, 0.10);
   --card-bg: rgba(255, 255, 255, 0.95);
   --topnav-bg: rgba(244, 251, 246, 0.88);
@@ -48,8 +49,9 @@ DARK_VARS = """
   --on-primary-container: #D8F5E3; --secondary: #F29B7E; --secondary-container: #4A2216;
   --on-secondary-container: #FFDAD0; --tertiary-container: #1B3B54; --on-tertiary-container: #D2EBFF;
   --surface: #0E1712; --surface-lowest: #14211A; --surface-low: #17261E; --surface-container: #1D2E25;
-  --surface-high: #23372C; --surface-highest: #2A4134; --on-surface: #F2F9F5;
-  --on-surface-variant: #B8C7BE; --outline-variant: #3E5447;
+  --surface-high: #23372C; --surface-highest: #2A4134; --on-surface: #FFFFFF;
+  --on-surface-variant: #C4D2CA; --outline-variant: #3E5447;
+  --icon-outline: #FFFFFF;
   --card-border: rgba(181, 226, 201, 0.14);
   --card-bg: rgba(20, 33, 26, 0.94);
   --topnav-bg: rgba(14, 23, 18, 0.90);
@@ -76,6 +78,13 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
   line-height: 1;
   vertical-align: middle;
   flex: 0 0 auto;
+  color: var(--icon-outline);
+}
+.ssc-icon svg {
+  width: 1em;
+  height: 1em;
+  display: block;
+  stroke: currentColor;
 }
 
 /* ---- Atmosphere: gradient backdrop; particles stay strictly in the background ----- */
@@ -140,9 +149,10 @@ body.ssc-js-particles .ssc-spore { display: none; }
 .st-key-topnav > * { width: auto !important; min-width: 0; flex: 0 0 auto; margin: 0 !important; }
 .ssc-brand { display: flex; align-items: center; gap: 10px; }
 .ssc-brand-dot {
-  width: 36px; height: 36px; border-radius: 9999px; background: var(--primary); color: var(--on-primary) !important;
+  width: 36px; height: 36px; border-radius: 9999px; background: var(--primary); color: #FFFFFF !important;
   display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(22, 29, 26, 0.12); flex: 0 0 auto;
 }
+.ssc-brand-dot .ssc-icon { color: #FFFFFF !important; }
 .ssc-brand-text { display: flex; flex-direction: column; line-height: 1.2; }
 .ssc-brand-name { font-weight: 700; font-size: 16px; letter-spacing: -0.2px; color: var(--on-surface) !important; white-space: nowrap; }
 .ssc-brand-sub { font-size: 11px; color: var(--on-surface-variant) !important; white-space: nowrap; }
@@ -167,14 +177,14 @@ body.ssc-js-particles .ssc-spore { display: none; }
 .st-key-theme_toggle button {
   width: 38px !important; height: 38px !important; min-height: 38px !important; padding: 0 !important;
   border-radius: 9999px !important; background: var(--surface-container) !important;
-  color: var(--on-surface) !important; border: 1px solid var(--card-border) !important;
+  color: var(--icon-outline) !important; border: 1px solid var(--card-border) !important;
   display: inline-flex !important; align-items: center !important; justify-content: center !important;
   box-shadow: 0 1px 2px rgba(22, 29, 26, 0.08) !important; transition: all 150ms ease !important;
 }
 .st-key-theme_toggle button:hover {
-  background: var(--surface-high) !important; border-color: var(--primary) !important; color: var(--primary) !important;
+  background: var(--surface-high) !important; border-color: var(--primary) !important;
 }
-.st-key-theme_toggle button p { margin: 0 !important; font-size: 16px !important; line-height: 1 !important; color: inherit !important; }
+.st-key-theme_toggle button p { margin: 0 !important; font-size: 16px !important; line-height: 1 !important; color: var(--icon-outline) !important; }
 
 @media (max-width: 640px) {
   .st-key-topnav { height: 56px; }
@@ -206,7 +216,7 @@ body.ssc-js-particles .ssc-spore { display: none; }
 
 /* ---- Notice ---------------------------------------------------------------------- */
 .ssc-notice { display: flex; gap: 10px; align-items: flex-start; background: var(--surface-container); border-radius: 16px; padding: 16px; margin-top: 16px; }
-.ssc-notice .ssc-icon { color: var(--primary) !important; margin-top: 2px; }
+.ssc-notice .ssc-icon { color: var(--icon-outline) !important; margin-top: 2px; }
 .ssc-notice p { margin: 0; font-size: 14px; line-height: 22px; color: var(--on-surface-variant) !important; }
 
 /* ---- Cards: any container whose key starts with card_ ---------------------------- */
@@ -219,17 +229,17 @@ body.ssc-js-particles .ssc-spore { display: none; }
 [class*="st-key-card_"] [data-testid="stMarkdownContainer"] p,
 [class*="st-key-card_"] [data-testid="stMarkdownContainer"] li { font-size: 14px; line-height: 22px; color: var(--on-surface-variant) !important; }
 [class*="st-key-card_"] [data-testid="stMarkdownContainer"] strong { color: var(--on-surface) !important; }
-[class*="st-key-card_"] [data-testid="stMarkdownContainer"] code { background: var(--surface-container); color: var(--primary) !important; border-radius: 6px; padding: 2px 6px; font-size: 12px; }
+[class*="st-key-card_"] [data-testid="stMarkdownContainer"] code { background: var(--surface-container); color: var(--on-surface) !important; border-radius: 6px; padding: 2px 6px; font-size: 12px; }
 [class*="st-key-card_"] [data-testid="stMarkdownContainer"] a { color: var(--primary) !important; font-weight: 500; }
 .ssc-card-head { display: flex; align-items: center; gap: 12px; }
 .ssc-card-head p { margin: 0; }
 .ssc-icon-circle {
   display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: 0 0 auto;
-  border-radius: 9999px; background: var(--surface-container); color: var(--primary) !important;
+  border-radius: 9999px; background: var(--surface-container); color: var(--icon-outline) !important;
 }
-.ssc-icon-circle .ssc-icon { color: var(--primary) !important; }
-.ssc-icon-circle.warm { background: var(--secondary-container); color: var(--secondary) !important; }
-.ssc-icon-circle.warm .ssc-icon { color: var(--secondary) !important; }
+.ssc-icon-circle .ssc-icon { color: var(--icon-outline) !important; }
+.ssc-icon-circle.warm { background: var(--secondary-container); color: var(--icon-outline) !important; }
+.ssc-icon-circle.warm .ssc-icon { color: var(--icon-outline) !important; }
 .ssc-sep { border: 0; border-top: 1px solid var(--surface-container); margin: 8px 0 4px 0; }
 
 /* ---- Landing hero: tree, aura and cue ------------------------------------------- */
@@ -281,11 +291,11 @@ body.ssc-js-particles .ssc-spore { display: none; }
 @keyframes sscSway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
 .ssc-cue-wrap { display: flex; justify-content: center; margin-bottom: 20px; }
 .ssc-cue {
-  display: inline-flex; align-items: center; gap: 8px; background: var(--pill-bg); color: var(--primary) !important; border: 1px solid var(--pill-border);
+  display: inline-flex; align-items: center; gap: 8px; background: var(--pill-bg); color: var(--on-surface) !important; border: 1px solid var(--pill-border);
   padding: 8px 16px; border-radius: 9999px; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px rgba(22, 29, 26, 0.08);
   transition: background-color 160ms ease, color 160ms ease; animation: sscBob 2.4s ease-in-out infinite;
 }
-.ssc-cue .ssc-icon { color: var(--primary) !important; }
+.ssc-cue .ssc-icon { color: var(--icon-outline) !important; }
 .st-key-tree_hero:hover .ssc-cue { background: var(--primary); color: var(--on-primary) !important; }
 .st-key-tree_hero:hover .ssc-cue .ssc-icon { color: var(--on-primary) !important; }
 @keyframes sscBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
@@ -298,10 +308,10 @@ body.ssc-js-particles .ssc-spore { display: none; }
   font-size: 16px; line-height: 26px; color: var(--on-surface-variant) !important; opacity: 1 !important;
   max-width: 34rem; width: 100%; margin: 0 auto 28px auto !important; text-align: center !important;
 }
-.ssc-hero-lead strong { color: var(--primary) !important; font-weight: 600; }
+.ssc-hero-lead strong { color: var(--on-surface) !important; font-weight: 600; }
 .ssc-chips { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: center !important; gap: 12px; width: 100%; margin: 0 auto !important; }
 .ssc-chip-soft { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-container); padding: 6px 12px; border-radius: 9999px; font-size: 12px; color: var(--on-surface-variant) !important; }
-.ssc-chip-soft .ssc-icon { color: var(--primary) !important; }
+.ssc-chip-soft .ssc-icon { color: var(--icon-outline) !important; }
 @media (max-width: 640px) {
   .ssc-tree-aura { width: 192px; height: 192px; }
   .ssc-tree-aura img { width: 128px; height: 128px; }
@@ -310,11 +320,11 @@ body.ssc-js-particles .ssc-spore { display: none; }
 
 /* ---- Back buttons and badges ----------------------------------------------------- */
 .st-key-back_top button, .st-key-back_bottom button {
-  border-radius: 9999px; background: var(--pill-bg); color: var(--primary); border: 1px solid var(--outline-variant);
+  border-radius: 9999px; background: var(--pill-bg); color: var(--on-surface); border: 1px solid var(--outline-variant);
   font-weight: 600; box-shadow: 0 1px 2px rgba(22, 29, 26, 0.06); transition: all 160ms ease;
 }
 .st-key-back_top button p, .st-key-back_bottom button p { color: inherit; font-weight: 600; font-size: 14px; }
-.st-key-back_top button:hover { background: var(--surface-container); border-color: var(--primary); color: var(--primary); }
+.st-key-back_top button:hover { background: var(--surface-container); border-color: var(--primary); }
 .st-key-back_bottom { align-items: center; margin-top: 8px; }
 .st-key-back_bottom button { padding: 10px 28px; border-color: var(--pill-border); }
 .st-key-back_bottom button:hover { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
@@ -346,7 +356,7 @@ body.ssc-js-particles .ssc-spore { display: none; }
 [data-testid="stElementContainer"]:has(> .st-key-card_progress) { position: sticky; bottom: 16px; z-index: 20; }
 .st-key-card_progress { padding: 20px; gap: 0; border-color: var(--pill-border) !important; box-shadow: 0 10px 30px rgba(22, 29, 26, 0.14); }
 .ssc-progress-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-.ssc-progress-count { font-size: 14px; font-weight: 600; color: var(--primary) !important; font-variant-numeric: tabular-nums; }
+.ssc-progress-count { font-size: 14px; font-weight: 600; color: var(--on-surface) !important; font-variant-numeric: tabular-nums; }
 .ssc-track { width: 100%; height: 10px; border-radius: 9999px; background: var(--surface-container); overflow: hidden; }
 .ssc-fill { height: 100%; border-radius: 9999px; background: var(--primary); transition: width 300ms ease; }
 
@@ -409,32 +419,104 @@ def inject_css() -> None:
 
 
 # --------------------------------------------------------------------------------------
-# Small helpers
+# Small helpers (clean line-art outline SVGs matching image_a2ae79.png)
 # --------------------------------------------------------------------------------------
-ICON_MAP = {
-    "eco": "🌿",
-    "touch_app": "👆",
-    "lock": "🔒",
-    "schedule": "🕒",
-    "verified_user": "🛡️",
-    "bedtime": "🌙",
-    "menu_book": "📖",
-    "payments": "💳",
-    "diversity_3": "👥",
-    "support_agent": "💬",
-    "trending_down": "↘",
-    "trending_flat": "→",
-    "trending_up": "↗",
-    "donut_small": "◔",
-    "compare_arrows": "⇄",
-    "spa": "🌱",
-    "dataset": "📊",
+SVG_ICONS = {
+    "eco": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>'
+        '<path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>'
+    ),
+    "touch_app": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M9 11V6a2 2 0 0 1 4 0v5"/>'
+        '<path d="M13 10.5a1.5 1.5 0 0 1 3 0v1.5"/>'
+        '<path d="M16 11.5a1.5 1.5 0 0 1 3 0V16a5 5 0 0 1-5 5h-2.5a5 5 0 0 1-4.2-2.3l-2.3-3.5a1.5 1.5 0 0 1 2.2-2L9 15.5"/></svg>'
+    ),
+    "lock": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+        '<rect x="4" y="11" width="16" height="10" rx="2"/>'
+        '<path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+    ),
+    "schedule": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+        '<circle cx="12" cy="12" r="9"/>'
+        '<path d="M12 7v5l3 2"/></svg>'
+    ),
+    "verified_user": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M12 3 4 6.5v5.5c0 5.2 3.4 9.9 8 11 4.6-1.1 8-5.8 8-11V6.5L12 3Z"/>'
+        '<path d="m9 12 2 2 4-4"/></svg>'
+    ),
+    "bedtime": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M12 3a7.5 7.5 0 1 0 9 9 6 6 0 0 1-9-9Z"/></svg>'
+    ),
+    "menu_book": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M2 6s3-1.5 6-1.5 4 1.5 4 1.5v13s-1-1.5-4-1.5-6 1.5-6 1.5V6Z"/>'
+        '<path d="M22 6s-3-1.5-6-1.5-4 1.5-4 1.5v13s1-1.5 4-1.5 6 1.5 6 1.5V6Z"/></svg>'
+    ),
+    "payments": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+        '<rect x="2" y="5" width="20" height="14" rx="2"/>'
+        '<circle cx="12" cy="12" r="2.5"/></svg>'
+    ),
+    "diversity_3": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+        '<circle cx="9" cy="9" r="2.5"/><circle cx="16.5" cy="10" r="2"/>'
+        '<path d="M4 19a5 5 0 0 1 10 0"/><path d="M14.5 19a4 4 0 0 1 5.5-3.7"/></svg>'
+    ),
+    "support_agent": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M4 13v-1a8 8 0 0 1 16 0v1"/>'
+        '<rect x="2" y="12" width="4" height="6" rx="1.5"/><rect x="18" y="12" width="4" height="6" rx="1.5"/>'
+        '<path d="M18 18a4 4 0 0 1-4 2h-2"/></svg>'
+    ),
+    "trending_down": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+        '<polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>'
+    ),
+    "trending_flat": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+        '<line x1="3" y1="12" x2="21" y2="12"/><polyline points="15 6 21 12 15 18"/></svg>'
+    ),
+    "trending_up": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+        '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>'
+    ),
+    "donut_small": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+        '<circle cx="12" cy="12" r="8"/><path d="M12 4v8l5.6 5.6"/></svg>'
+    ),
+    "compare_arrows": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="m7 8-3 3 3 3"/><path d="M4 11h10"/><path d="m17 16 3-3-3-3"/><path d="M20 13H10"/></svg>'
+    ),
+    "spa": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M12 20c-4-2-7-6-7-11 4 0 7 2 7 6 0-4 3-6 7-6 0 5-3 9-7 11Z"/></svg>'
+    ),
+    "dataset": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+        '<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/>'
+        '<rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>'
+    ),
+    "moon_outline": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z"/></svg>'
+    ),
+    "sun_outline": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+        '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>'
+        '<path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+    ),
 }
 
 
 def icon(name: str, size: int = 20) -> str:
-    glyph = ICON_MAP.get(name, "•")
-    return f'<span class="ssc-icon" style="font-size:{size}px" aria-hidden="true">{glyph}</span>'
+    svg = SVG_ICONS.get(name, '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>')
+    return f'<span class="ssc-icon" style="font-size:{size}px;width:{size}px;height:{size}px" aria-hidden="true">{svg}</span>'
 
 
 def esc(text: str) -> str:
@@ -489,138 +571,4 @@ PARTICLES_JS = """
     if (win.__sscParticles) {
       try {
         win.cancelAnimationFrame(win.__sscParticles.raf);
-        win.removeEventListener('resize', win.__sscParticles.onResize);
-      } catch (e) {}
-      var stale = doc.getElementById('ssc-particles');
-      if (stale && stale.parentNode) stale.parentNode.removeChild(stale);
-    }
-    var canvas = doc.createElement('canvas');
-    canvas.id = 'ssc-particles';
-    canvas.setAttribute('aria-hidden', 'true');
-    canvas.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:0;';
-    doc.body.appendChild(canvas);
-    var ctx = canvas.getContext('2d');
-    var dpr = Math.min(win.devicePixelRatio || 1, 2);
-    var w = 0, h = 0;
-    function resize() {
-      w = win.innerWidth; h = win.innerHeight;
-      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resize();
-    var count = w < 640 ? 24 : 38;
-    var particles = [];
-    for (var i = 0; i < count; i++) {
-      particles.push({
-        x: Math.random() * w, y: Math.random() * h,
-        r: 2.2 + Math.random() * 4.2,
-        dx: (Math.random() - 0.5) * 0.35, dy: -0.22 - Math.random() * 0.38,
-        alpha: 0.14 + Math.random() * 0.24,
-        isLeaf: Math.random() > 0.55,
-        angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.015
-      });
-    }
-    var state = { raf: 0, onResize: resize };
-    win.__sscParticles = state;
-    win.addEventListener('resize', resize);
-    function frame() {
-      ctx.clearRect(0, 0, w, h);
-      for (var i = 0; i < particles.length; i++) {
-        var p = particles[i];
-        p.x += p.dx; p.y += p.dy; p.angle += p.spin;
-        if (p.y < -15) { p.y = h + 15; p.x = Math.random() * w; }
-        if (p.x < -15) p.x = w + 15;
-        if (p.x > w + 15) p.x = -15;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.angle);
-        ctx.fillStyle = 'rgba(111, 207, 151, ' + (p.alpha * 0.85) + ')';
-        ctx.beginPath();
-        if (p.isLeaf) ctx.ellipse(0, 0, p.r * 1.4, p.r * 0.7, 0, 0, Math.PI * 2);
-        else ctx.arc(0, 0, p.r * 0.85, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-      state.raf = win.requestAnimationFrame(frame);
-    }
-    frame();
-    doc.body.classList.add('ssc-js-particles');
-  }
-
-  var parentWin;
-  try { parentWin = window.parent; void parentWin.document.body; } catch (e) { return; }
-  try {
-    var tag = parentWin.document.createElement('script');
-    tag.textContent = '(' + main.toString() + ')(window);';
-    parentWin.document.head.appendChild(tag);
-  } catch (e) {
-    main(parentWin);
-  }
-})();
-</script>
-"""
-
-
-def _fallback_spores() -> str:
-    """A handful of CSS-animated dots in the background, used when JS canvas is inactive."""
-    rng = random.Random(7)
-    spans = []
-    for _ in range(16):
-        size = rng.uniform(5, 11)
-        leaf = " leaf" if rng.random() > 0.55 else ""
-        spans.append(
-            f'<span class="ssc-spore{leaf}" style="left:{rng.uniform(0, 98):.1f}%;width:{size * (1.6 if leaf else 1):.1f}px;'
-            f'height:{size:.1f}px;animation-duration:{rng.uniform(22, 44):.1f}s;'
-            f'animation-delay:-{rng.uniform(0, 40):.1f}s"></span>'
-        )
-    return "".join(spans)
-
-
-def render_particles() -> None:
-    """Start the ambient floating particles strictly in the background."""
-    with st.container(key="ssc_fx"):
-        st.markdown(_fallback_spores(), unsafe_allow_html=True)
-        try:
-            st.iframe(html=PARTICLES_JS, height=1)
-        except Exception:
-            try:
-                from streamlit.components.v1 import html as component_html
-
-                component_html(PARTICLES_JS, height=0)
-            except Exception:
-                pass
-
-
-# --------------------------------------------------------------------------------------
-# Top navigation bar
-# --------------------------------------------------------------------------------------
-def render_topnav(pages: list, current) -> None:
-    """Frosted top bar: brand on the left, page pills + light/dark icon on the right."""
-    theme = get_theme()
-    mode_icon = "🌙" if theme == "light" else "☀️"
-    mode_help = "Switch to Dark Mode" if theme == "light" else "Switch to Light Mode"
-
-    with st.container(key="topnav"):
-        st.markdown(
-            '<div class="ssc-brand"><span class="ssc-brand-dot">' + icon("eco", 18) + "</span>"
-            '<div class="ssc-brand-text"><span class="ssc-brand-name">Student Stress Check</span>'
-            '<span class="ssc-brand-sub">Wellbeing &amp; Reflection Tool</span></div></div>',
-            unsafe_allow_html=True,
-        )
-        with st.container(key="navpills"):
-            for page in pages:
-                st.page_link(page, label=page.title)
-        with st.container(key="theme_toggle"):
-            st.button(mode_icon, on_click=toggle_theme, key="ssc_theme_btn", help=mode_help)
-
-    active_bg = "#6FCF97" if theme == "dark" else "#254E3B"
-    active_fg = "#0B1F15" if theme == "dark" else "#FFFFFF"
-    path = (getattr(current, "url_path", "") or "").strip("/")
-    suffix = f"/{path}" if path else "/"
-    st.markdown(
-        "<style>.st-key-navpills a[data-testid=\"stPageLink-NavLink\"][href$=\"" + suffix + "\"]"
-        f"{{background:{active_bg};box-shadow:0 1px 3px rgba(22,29,26,.18)}}"
-        ".st-key-navpills a[data-testid=\"stPageLink-NavLink\"][href$=\"" + suffix + "\"] *"
-        f"{{color:{active_fg} !important;font-weight:600}}</style>",
-        unsafe_allow_html=True,
-    )
+        win.removeEventListener('resize', win
