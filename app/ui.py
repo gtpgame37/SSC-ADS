@@ -60,36 +60,22 @@ DARK_VARS = """
 
 BASE_CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block');
 
-/* ---- Fonts & Material Icons ----------------------------------------------------- */
+/* ---- Fonts ---------------------------------------------------------------------- */
 html, body, .stApp, [data-testid="stAppViewContainer"] {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--on-surface);
 }
-.stApp :where(p, h1, h2, h3, h4, h5, h6, li, label, a, button, input, textarea, summary):not(.material-symbols-outlined):not([data-testid="stIconMaterial"]) {
+.stApp :where(p, h1, h2, h3, h4, h5, h6, li, label, span, div, a, button, input, textarea, summary) {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
-.material-symbols-outlined,
-[data-testid="stIconMaterial"],
-span.material-symbols-outlined {
-  font-family: 'Material Symbols Outlined' !important;
-  font-weight: normal !important;
-  font-style: normal !important;
-  line-height: 1 !important;
-  letter-spacing: normal !important;
-  text-transform: none !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  white-space: nowrap !important;
-  word-wrap: normal !important;
-  direction: ltr !important;
-  vertical-align: middle !important;
-  font-feature-settings: 'liga' 1, 'kern' 1 !important;
-  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24 !important;
-  -webkit-font-smoothing: antialiased !important;
-  -moz-osx-font-smoothing: grayscale !important;
+.ssc-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  vertical-align: middle;
+  flex: 0 0 auto;
 }
 
 /* ---- Atmosphere: gradient backdrop; particles stay strictly in the background ----- */
@@ -220,7 +206,7 @@ body.ssc-js-particles .ssc-spore { display: none; }
 
 /* ---- Notice ---------------------------------------------------------------------- */
 .ssc-notice { display: flex; gap: 10px; align-items: flex-start; background: var(--surface-container); border-radius: 16px; padding: 16px; margin-top: 16px; }
-.ssc-notice .material-symbols-outlined { color: var(--primary) !important; margin-top: 2px; flex: 0 0 auto; }
+.ssc-notice .ssc-icon { color: var(--primary) !important; margin-top: 2px; }
 .ssc-notice p { margin: 0; font-size: 14px; line-height: 22px; color: var(--on-surface-variant) !important; }
 
 /* ---- Cards: any container whose key starts with card_ ---------------------------- */
@@ -241,9 +227,9 @@ body.ssc-js-particles .ssc-spore { display: none; }
   display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: 0 0 auto;
   border-radius: 9999px; background: var(--surface-container); color: var(--primary) !important;
 }
-.ssc-icon-circle .material-symbols-outlined { color: var(--primary) !important; }
+.ssc-icon-circle .ssc-icon { color: var(--primary) !important; }
 .ssc-icon-circle.warm { background: var(--secondary-container); color: var(--secondary) !important; }
-.ssc-icon-circle.warm .material-symbols-outlined { color: var(--secondary) !important; }
+.ssc-icon-circle.warm .ssc-icon { color: var(--secondary) !important; }
 .ssc-sep { border: 0; border-top: 1px solid var(--surface-container); margin: 8px 0 4px 0; }
 
 /* ---- Landing hero: tree, aura and cue ------------------------------------------- */
@@ -299,9 +285,9 @@ body.ssc-js-particles .ssc-spore { display: none; }
   padding: 8px 16px; border-radius: 9999px; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px rgba(22, 29, 26, 0.08);
   transition: background-color 160ms ease, color 160ms ease; animation: sscBob 2.4s ease-in-out infinite;
 }
-.ssc-cue .material-symbols-outlined { font-size: 18px; color: var(--primary) !important; }
+.ssc-cue .ssc-icon { color: var(--primary) !important; }
 .st-key-tree_hero:hover .ssc-cue { background: var(--primary); color: var(--on-primary) !important; }
-.st-key-tree_hero:hover .ssc-cue .material-symbols-outlined { color: var(--on-primary) !important; }
+.st-key-tree_hero:hover .ssc-cue .ssc-icon { color: var(--on-primary) !important; }
 @keyframes sscBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 .ssc-hero-title {
   font-size: 36px; line-height: 44px; font-weight: 700; letter-spacing: -0.8px;
@@ -315,7 +301,7 @@ body.ssc-js-particles .ssc-spore { display: none; }
 .ssc-hero-lead strong { color: var(--primary) !important; font-weight: 600; }
 .ssc-chips { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: center !important; gap: 12px; width: 100%; margin: 0 auto !important; }
 .ssc-chip-soft { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-container); padding: 6px 12px; border-radius: 9999px; font-size: 12px; color: var(--on-surface-variant) !important; }
-.ssc-chip-soft .material-symbols-outlined { font-size: 15px; color: var(--primary) !important; }
+.ssc-chip-soft .ssc-icon { color: var(--primary) !important; }
 @media (max-width: 640px) {
   .ssc-tree-aura { width: 192px; height: 192px; }
   .ssc-tree-aura img { width: 128px; height: 128px; }
@@ -425,8 +411,30 @@ def inject_css() -> None:
 # --------------------------------------------------------------------------------------
 # Small helpers
 # --------------------------------------------------------------------------------------
+ICON_MAP = {
+    "eco": "🌿",
+    "touch_app": "👆",
+    "lock": "🔒",
+    "schedule": "🕒",
+    "verified_user": "🛡️",
+    "bedtime": "🌙",
+    "menu_book": "📖",
+    "payments": "💳",
+    "diversity_3": "👥",
+    "support_agent": "💬",
+    "trending_down": "↘",
+    "trending_flat": "→",
+    "trending_up": "↗",
+    "donut_small": "◔",
+    "compare_arrows": "⇄",
+    "spa": "🌱",
+    "dataset": "📊",
+}
+
+
 def icon(name: str, size: int = 20) -> str:
-    return f'<span class="material-symbols-outlined" style="font-size:{size}px" aria-hidden="true">{name}</span>'
+    glyph = ICON_MAP.get(name, "•")
+    return f'<span class="ssc-icon" style="font-size:{size}px" aria-hidden="true">{glyph}</span>'
 
 
 def esc(text: str) -> str:
@@ -594,7 +602,7 @@ def render_topnav(pages: list, current) -> None:
 
     with st.container(key="topnav"):
         st.markdown(
-            '<div class="ssc-brand"><span class="ssc-brand-dot">' + icon("eco", 20) + "</span>"
+            '<div class="ssc-brand"><span class="ssc-brand-dot">' + icon("eco", 18) + "</span>"
             '<div class="ssc-brand-text"><span class="ssc-brand-name">Student Stress Check</span>'
             '<span class="ssc-brand-sub">Wellbeing &amp; Reflection Tool</span></div></div>',
             unsafe_allow_html=True,
