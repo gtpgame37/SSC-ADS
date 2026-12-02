@@ -1,0 +1,7 @@
+-r requirements.txt
+openpyxl
+scikit-learn
+matplotlib
+seaborn
+jupyter
+ipykernel

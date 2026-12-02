@@ -1,0 +1,1182 @@
+{
+  "n_total": 610,
+  "min_n": 30,
+  "clear_p": 0.01,
+  "areas": [
+    "exam_sleep",
+    "study_difficulty",
+    "financial",
+    "social"
+  ],
+  "overall": {
+    "area_means": {
+      "exam_sleep": 3.531,
+      "study_difficulty": 3.429,
+      "financial": 3.117,
+      "social": 2.132
+    },
+    "group_shares": {
+      "Lower": 26.1,
+      "Moderate": 39.5,
+      "Higher": 34.4
+    },
+    "group_sizes": {
+      "Lower": 159,
+      "Moderate": 241,
+      "Higher": 210
+    },
+    "group_profile": {
+      "Lower": {
+        "exam_sleep": 2.297,
+        "study_difficulty": 2.513,
+        "financial": 2.343,
+        "social": 1.692
+      },
+      "Moderate": {
+        "exam_sleep": 3.731,
+        "study_difficulty": 3.485,
+        "financial": 2.774,
+        "social": 1.61
+      },
+      "Higher": {
+        "exam_sleep": 4.235,
+        "study_difficulty": 4.057,
+        "financial": 4.098,
+        "social": 3.065
+      }
+    }
+  },
+  "variables": {
+    "gender": {
+      "label": "Gender",
+      "categories": [
+        "Female",
+        "Male"
+      ],
+      "groups": {
+        "Female": {
+          "n": 368,
+          "means": {
+            "exam_sleep": 3.804,
+            "study_difficulty": 3.601,
+            "financial": 3.141,
+            "social": 2.236
+          },
+          "shares": {
+            "Lower": 15.2,
+            "Moderate": 43.8,
+            "Higher": 41.0
+          }
+        },
+        "Male": {
+          "n": 242,
+          "means": {
+            "exam_sleep": 3.115,
+            "study_difficulty": 3.167,
+            "financial": 3.081,
+            "social": 1.975
+          },
+          "shares": {
+            "Lower": 42.6,
+            "Moderate": 33.1,
+            "Higher": 24.4
+          }
+        }
+      },
+      "pairs": {
+        "Female|Male": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": 0.689,
+              "p": 7.66485632646542e-17,
+              "clear": true
+            },
+            "study_difficulty": {
+              "diff": 0.433,
+              "p": 7.1767326116051474e-09,
+              "clear": true
+            },
+            "financial": {
+              "diff": 0.061,
+              "p": 0.6278115796144479,
+              "clear": false
+            },
+            "social": {
+              "diff": 0.26,
+              "p": 0.001323415296244237,
+              "clear": true
+            }
+          }
+        },
+        "Male|Female": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": -0.689,
+              "p": 7.66485632646542e-17,
+              "clear": true
+            },
+            "study_difficulty": {
+              "diff": -0.433,
+              "p": 7.1767326116051474e-09,
+              "clear": true
+            },
+            "financial": {
+              "diff": -0.061,
+              "p": 0.6278115796144479,
+              "clear": false
+            },
+            "social": {
+              "diff": -0.26,
+              "p": 0.001323415296244237,
+              "clear": true
+            }
+          }
+        }
+      }
+    },
+    "age_group": {
+      "label": "Age group",
+      "categories": [
+        "17-20",
+        "21-22",
+        "23-25",
+        "26+"
+      ],
+      "groups": {
+        "17-20": {
+          "n": 175,
+          "means": {
+            "exam_sleep": 3.406,
+            "study_difficulty": 3.414,
+            "financial": 2.82,
+            "social": 2.099
+          },
+          "shares": {
+            "Lower": 32.0,
+            "Moderate": 37.1,
+            "Higher": 30.9
+          }
+        },
+        "21-22": {
+          "n": 212,
+          "means": {
+            "exam_sleep": 3.51,
+            "study_difficulty": 3.473,
+            "financial": 3.226,
+            "social": 2.168
+          },
+          "shares": {
+            "Lower": 24.5,
+            "Moderate": 35.4,
+            "Higher": 40.1
+          }
+        },
+        "23-25": {
+          "n": 169,
+          "means": {
+            "exam_sleep": 3.677,
+            "study_difficulty": 3.398,
+            "financial": 3.198,
+            "social": 2.091
+          },
+          "shares": {
+            "Lower": 21.9,
+            "Moderate": 47.3,
+            "Higher": 30.8
+          }
+        },
+        "26+": {
+          "n": 54,
+          "means": {
+            "exam_sleep": 3.559,
+            "study_difficulty": 3.398,
+            "financial": 3.398,
+            "social": 2.228
+          },
+          "shares": {
+            "Lower": 25.9,
+            "Moderate": 38.9,
+            "Higher": 35.2
+          }
+        }
+      },
+      "pairs": {
+        "17-20|21-22": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": -0.105,
+              "p": 0.34300605350975333,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": -0.059,
+              "p": 0.39204044246544245,
+              "clear": false
+            },
+            "financial": {
+              "diff": -0.406,
+              "p": 0.005049959264351402,
+              "clear": true
+            },
+            "social": {
+              "diff": -0.069,
+              "p": 0.36689525252132393,
+              "clear": false
+            }
+          }
+        },
+        "17-20|23-25": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": -0.271,
+              "p": 0.01668266826138741,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": 0.016,
+              "p": 0.6890776581026752,
+              "clear": false
+            },
+            "financial": {
+              "diff": -0.378,
+              "p": 0.007750090807885508,
+              "clear": true
+            },
+            "social": {
+              "diff": 0.008,
+              "p": 0.8808247575745649,
+              "clear": false
+            }
+          }
+        },
+        "17-20|26+": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": -0.154,
+              "p": 0.4275838535019594,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": 0.016,
+              "p": 0.8088229211013919,
+              "clear": false
+            },
+            "financial": {
+              "diff": -0.578,
+              "p": 0.0063239461828374565,
+              "clear": true
+            },
+            "social": {
+              "diff": -0.129,
+              "p": 0.41189792314241647,
+              "clear": false
+            }
+          }
+        },
+        "21-22|17-20": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": 0.105,
+              "p": 0.34300605350975333,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": 0.059,
+              "p": 0.39204044246544245,
+              "clear": false
+            },
+            "financial": {
+              "diff": 0.406,
+              "p": 0.005049959264351402,
+              "clear": true
+            },
+            "social": {
+              "diff": 0.069,
+              "p": 0.36689525252132393,
+              "clear": false
+            }
+          }
+        },
+        "21-22|23-25": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": -0.167,
+              "p": 0.11033977267511001,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": 0.075,
+              "p": 0.22510810374836143,
+              "clear": false
+            },
+            "financial": {
+              "diff": 0.028,
+              "p": 0.7135907784252746,
+              "clear": false
+            },
+            "social": {
+              "diff": 0.078,
+              "p": 0.40109715095952836,
+              "clear": false
+            }
+          }
+        },
+        "21-22|26+": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": -0.049,
+              "p": 0.8988755218467975,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": 0.075,
+              "p": 0.4356320548865217,
+              "clear": false
+            },
+            "financial": {
+              "diff": -0.172,
+              "p": 0.5462262648179073,
+              "clear": false
+            },
+            "social": {
+              "diff": -0.06,
+              "p": 0.8532992182459598,
+              "clear": false
+            }
+          }
+        },
+        "23-25|17-20": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": 0.271,
+              "p": 0.01668266826138741,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": -0.016,
+              "p": 0.6890776581026752,
+              "clear": false
+            },
+            "financial": {
+              "diff": 0.378,
+              "p": 0.007750090807885508,
+              "clear": true
+            },
+            "social": {
+              "diff": -0.008,
+              "p": 0.8808247575745649,
+              "clear": false
+            }
+          }
+        },
+        "23-25|21-22": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": 0.167,
+              "p": 0.11033977267511001,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": -0.075,
+              "p": 0.22510810374836143,
+              "clear": false
+            },
+            "financial": {
+              "diff": -0.028,
+              "p": 0.7135907784252746,
+              "clear": false
+            },
+            "social": {
+              "diff": -0.078,
+              "p": 0.40109715095952836,
+              "clear": false
+            }
+          }
+        },
+        "23-25|26+": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": 0.118,
+              "p": 0.3403484355208555,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": -0.0,
+              "p": 0.8647429915167972,
+              "clear": false
+            },
+            "financial": {
+              "diff": -0.2,
+              "p": 0.29864537578492234,
+              "clear": false
+            },
+            "social": {
+              "diff": -0.138,
+              "p": 0.48671169641537837,
+              "clear": false
+            }
+          }
+        },
+        "26+|17-20": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": 0.154,
+              "p": 0.4275838535019594,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": -0.016,
+              "p": 0.8088229211013919,
+              "clear": false
+            },
+            "financial": {
+              "diff": 0.578,
+              "p": 0.0063239461828374565,
+              "clear": true
+            },
+            "social": {
+              "diff": 0.129,
+              "p": 0.41189792314241647,
+              "clear": false
+            }
+          }
+        },
+        "26+|21-22": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": 0.049,
+              "p": 0.8988755218467975,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": -0.075,
+              "p": 0.4356320548865217,
+              "clear": false
+            },
+            "financial": {
+              "diff": 0.172,
+              "p": 0.5462262648179073,
+              "clear": false
+            },
+            "social": {
+              "diff": 0.06,
+              "p": 0.8532992182459598,
+              "clear": false
+            }
+          }
+        },
+        "26+|23-25": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": -0.118,
+              "p": 0.3403484355208555,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": 0.0,
+              "p": 0.8647429915167972,
+              "clear": false
+            },
+            "financial": {
+              "diff": 0.2,
+              "p": 0.29864537578492234,
+              "clear": false
+            },
+            "social": {
+              "diff": 0.138,
+              "p": 0.48671169641537837,
+              "clear": false
+            }
+          }
+        }
+      }
+    },
+    "stage_group": {
+      "label": "Stage of study",
+      "categories": [
+        "Stage 1",
+        "Stage 2",
+        "Stage 3",
+        "Stage 4",
+        "Postgraduate"
+      ],
+      "groups": {
+        "Stage 1": {
+          "n": 73,
+          "means": {
+            "exam_sleep": 3.227,
+            "study_difficulty": 3.435,
+            "financial": 2.959,
+            "social": 2.082
+          },
+          "shares": {
+            "Lower": 28.8,
+            "Moderate": 41.1,
+            "Higher": 30.1
+          }
+        },
+        "Stage 2": {
+          "n": 174,
+          "means": {
+            "exam_sleep": 3.462,
+            "study_difficulty": 3.382,
+            "financial": 3.063,
+            "social": 2.203
+          },
+          "shares": {
+            "Lower": 32.2,
+            "Moderate": 33.9,
+            "Higher": 33.9
+          }
+        },
+        "Stage 3": {
+          "n": 180,
+          "means": {
+            "exam_sleep": 3.667,
+            "study_difficulty": 3.575,
+            "financial": 3.189,
+            "social": 2.137
+          },
+          "shares": {
+            "Lower": 20.0,
+            "Moderate": 38.9,
+            "Higher": 41.1
+          }
+        },
+        "Stage 4": {
+          "n": 176,
+          "means": {
+            "exam_sleep": 3.573,
+            "study_difficulty": 3.322,
+            "financial": 3.131,
+            "social": 2.089
+          },
+          "shares": {
+            "Lower": 26.1,
+            "Moderate": 43.8,
+            "Higher": 30.1
+          }
+        },
+        "Postgraduate": {
+          "n": 7,
+          "means": {
+            "exam_sleep": 3.857,
+            "study_difficulty": 3.429,
+            "financial": 3.929,
+            "social": 1.857
+          },
+          "shares": {
+            "Lower": 0.0,
+            "Moderate": 71.4,
+            "Higher": 28.6
+          }
+        }
+      },
+      "pairs": {
+        "Stage 1|Stage 2": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": -0.235,
+              "p": 0.07724913892336585,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": 0.053,
+              "p": 0.9173262302412911,
+              "clear": false
+            },
+            "financial": {
+              "diff": -0.104,
+              "p": 0.5834851192210455,
+              "clear": false
+            },
+            "social": {
+              "diff": -0.121,
+              "p": 0.41108449200959685,
+              "clear": false
+            }
+          }
+        },
+        "Stage 1|Stage 3": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": -0.439,
+              "p": 0.000935231875507137,
+              "clear": true
+            },
+            "study_difficulty": {
+              "diff": -0.14,
+              "p": 0.21276498131359345,
+              "clear": false
+            },
+            "financial": {
+              "diff": -0.23,
+              "p": 0.2364912053231173,
+              "clear": false
+            },
+            "social": {
+              "diff": -0.055,
+              "p": 0.4627199158493053,
+              "clear": false
+            }
+          }
+        },
+        "Stage 1|Stage 4": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": -0.345,
+              "p": 0.007424459308912999,
+              "clear": true
+            },
+            "study_difficulty": {
+              "diff": 0.112,
+              "p": 0.3419390104557758,
+              "clear": false
+            },
+            "financial": {
+              "diff": -0.172,
+              "p": 0.3578584589786562,
+              "clear": false
+            },
+            "social": {
+              "diff": -0.007,
+              "p": 0.8431422919033553,
+              "clear": false
+            }
+          }
+        },
+        "Stage 1|Postgraduate": {
+          "small_n": true,
+          "areas": {
+            "exam_sleep": {
+              "diff": -0.63,
+              "p": 0.07580592339805058,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": 0.006,
+              "p": 0.9863443311809256,
+              "clear": false
+            },
+            "financial": {
+              "diff": -0.97,
+              "p": 0.07461047180938504,
+              "clear": false
+            },
+            "social": {
+              "diff": 0.225,
+              "p": 0.6285103384807269,
+              "clear": false
+            }
+          }
+        },
+        "Stage 2|Stage 1": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": 0.235,
+              "p": 0.07724913892336585,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": -0.053,
+              "p": 0.9173262302412911,
+              "clear": false
+            },
+            "financial": {
+              "diff": 0.104,
+              "p": 0.5834851192210455,
+              "clear": false
+            },
+            "social": {
+              "diff": 0.121,
+              "p": 0.41108449200959685,
+              "clear": false
+            }
+          }
+        },
+        "Stage 2|Stage 3": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": -0.205,
+              "p": 0.06173694754622914,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": -0.193,
+              "p": 0.11605315461920174,
+              "clear": false
+            },
+            "financial": {
+              "diff": -0.126,
+              "p": 0.46764532056707886,
+              "clear": false
+            },
+            "social": {
+              "diff": 0.066,
+              "p": 0.7960451515223539,
+              "clear": false
+            }
+          }
+        },
+        "Stage 2|Stage 4": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": -0.111,
+              "p": 0.3326360029121276,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": 0.06,
+              "p": 0.32122960528226185,
+              "clear": false
+            },
+            "financial": {
+              "diff": -0.067,
+              "p": 0.6809936264717603,
+              "clear": false
+            },
+            "social": {
+              "diff": 0.114,
+              "p": 0.3892153782632447,
+              "clear": false
+            }
+          }
+        },
+        "Stage 2|Postgraduate": {
+          "small_n": true,
+          "areas": {
+            "exam_sleep": {
+              "diff": -0.395,
+              "p": 0.34722290155953295,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": -0.046,
+              "p": 0.9499724582595372,
+              "clear": false
+            },
+            "financial": {
+              "diff": -0.865,
+              "p": 0.15906123471822164,
+              "clear": false
+            },
+            "social": {
+              "diff": 0.346,
+              "p": 0.4285155801536399,
+              "clear": false
+            }
+          }
+        },
+        "Stage 3|Stage 1": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": 0.439,
+              "p": 0.000935231875507137,
+              "clear": true
+            },
+            "study_difficulty": {
+              "diff": 0.14,
+              "p": 0.21276498131359345,
+              "clear": false
+            },
+            "financial": {
+              "diff": 0.23,
+              "p": 0.2364912053231173,
+              "clear": false
+            },
+            "social": {
+              "diff": 0.055,
+              "p": 0.4627199158493053,
+              "clear": false
+            }
+          }
+        },
+        "Stage 3|Stage 2": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": 0.205,
+              "p": 0.06173694754622914,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": 0.193,
+              "p": 0.11605315461920174,
+              "clear": false
+            },
+            "financial": {
+              "diff": 0.126,
+              "p": 0.46764532056707886,
+              "clear": false
+            },
+            "social": {
+              "diff": -0.066,
+              "p": 0.7960451515223539,
+              "clear": false
+            }
+          }
+        },
+        "Stage 3|Stage 4": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": 0.094,
+              "p": 0.3517123679795249,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": 0.253,
+              "p": 0.0038522033088024582,
+              "clear": true
+            },
+            "financial": {
+              "diff": 0.058,
+              "p": 0.6252033898501234,
+              "clear": false
+            },
+            "social": {
+              "diff": 0.048,
+              "p": 0.583196926550279,
+              "clear": false
+            }
+          }
+        },
+        "Stage 3|Postgraduate": {
+          "small_n": true,
+          "areas": {
+            "exam_sleep": {
+              "diff": -0.19,
+              "p": 0.7132874253059573,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": 0.146,
+              "p": 0.5458977815663641,
+              "clear": false
+            },
+            "financial": {
+              "diff": -0.74,
+              "p": 0.14951367354979844,
+              "clear": false
+            },
+            "social": {
+              "diff": 0.28,
+              "p": 0.41497949287928904,
+              "clear": false
+            }
+          }
+        },
+        "Stage 4|Stage 1": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": 0.345,
+              "p": 0.007424459308912999,
+              "clear": true
+            },
+            "study_difficulty": {
+              "diff": -0.112,
+              "p": 0.3419390104557758,
+              "clear": false
+            },
+            "financial": {
+              "diff": 0.172,
+              "p": 0.3578584589786562,
+              "clear": false
+            },
+            "social": {
+              "diff": 0.007,
+              "p": 0.8431422919033553,
+              "clear": false
+            }
+          }
+        },
+        "Stage 4|Stage 2": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": 0.111,
+              "p": 0.3326360029121276,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": -0.06,
+              "p": 0.32122960528226185,
+              "clear": false
+            },
+            "financial": {
+              "diff": 0.067,
+              "p": 0.6809936264717603,
+              "clear": false
+            },
+            "social": {
+              "diff": -0.114,
+              "p": 0.3892153782632447,
+              "clear": false
+            }
+          }
+        },
+        "Stage 4|Stage 3": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": -0.094,
+              "p": 0.3517123679795249,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": -0.253,
+              "p": 0.0038522033088024582,
+              "clear": true
+            },
+            "financial": {
+              "diff": -0.058,
+              "p": 0.6252033898501234,
+              "clear": false
+            },
+            "social": {
+              "diff": -0.048,
+              "p": 0.583196926550279,
+              "clear": false
+            }
+          }
+        },
+        "Stage 4|Postgraduate": {
+          "small_n": true,
+          "areas": {
+            "exam_sleep": {
+              "diff": -0.284,
+              "p": 0.48148384852284765,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": -0.106,
+              "p": 0.7393285817750754,
+              "clear": false
+            },
+            "financial": {
+              "diff": -0.798,
+              "p": 0.10214359514629893,
+              "clear": false
+            },
+            "social": {
+              "diff": 0.232,
+              "p": 0.5750015523288965,
+              "clear": false
+            }
+          }
+        },
+        "Postgraduate|Stage 1": {
+          "small_n": true,
+          "areas": {
+            "exam_sleep": {
+              "diff": 0.63,
+              "p": 0.07580592339805058,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": -0.006,
+              "p": 0.9863443311809256,
+              "clear": false
+            },
+            "financial": {
+              "diff": 0.97,
+              "p": 0.07461047180938504,
+              "clear": false
+            },
+            "social": {
+              "diff": -0.225,
+              "p": 0.6285103384807269,
+              "clear": false
+            }
+          }
+        },
+        "Postgraduate|Stage 2": {
+          "small_n": true,
+          "areas": {
+            "exam_sleep": {
+              "diff": 0.395,
+              "p": 0.34722290155953295,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": 0.046,
+              "p": 0.9499724582595372,
+              "clear": false
+            },
+            "financial": {
+              "diff": 0.865,
+              "p": 0.15906123471822164,
+              "clear": false
+            },
+            "social": {
+              "diff": -0.346,
+              "p": 0.4285155801536399,
+              "clear": false
+            }
+          }
+        },
+        "Postgraduate|Stage 3": {
+          "small_n": true,
+          "areas": {
+            "exam_sleep": {
+              "diff": 0.19,
+              "p": 0.7132874253059573,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": -0.146,
+              "p": 0.5458977815663641,
+              "clear": false
+            },
+            "financial": {
+              "diff": 0.74,
+              "p": 0.14951367354979844,
+              "clear": false
+            },
+            "social": {
+              "diff": -0.28,
+              "p": 0.41497949287928904,
+              "clear": false
+            }
+          }
+        },
+        "Postgraduate|Stage 4": {
+          "small_n": true,
+          "areas": {
+            "exam_sleep": {
+              "diff": 0.284,
+              "p": 0.48148384852284765,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": 0.106,
+              "p": 0.7393285817750754,
+              "clear": false
+            },
+            "financial": {
+              "diff": 0.798,
+              "p": 0.10214359514629893,
+              "clear": false
+            },
+            "social": {
+              "diff": -0.232,
+              "p": 0.5750015523288965,
+              "clear": false
+            }
+          }
+        }
+      }
+    },
+    "marital_status": {
+      "label": "Marital status",
+      "categories": [
+        "Single",
+        "Married"
+      ],
+      "groups": {
+        "Single": {
+          "n": 547,
+          "means": {
+            "exam_sleep": 3.519,
+            "study_difficulty": 3.426,
+            "financial": 3.08,
+            "social": 2.137
+          },
+          "shares": {
+            "Lower": 26.3,
+            "Moderate": 39.5,
+            "Higher": 34.2
+          }
+        },
+        "Married": {
+          "n": 63,
+          "means": {
+            "exam_sleep": 3.635,
+            "study_difficulty": 3.452,
+            "financial": 3.444,
+            "social": 2.095
+          },
+          "shares": {
+            "Lower": 23.8,
+            "Moderate": 39.7,
+            "Higher": 36.5
+          }
+        }
+      },
+      "pairs": {
+        "Single|Married": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": -0.116,
+              "p": 0.39704621455348443,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": -0.026,
+              "p": 0.9047089432694752,
+              "clear": false
+            },
+            "financial": {
+              "diff": -0.365,
+              "p": 0.04355432005705658,
+              "clear": false
+            },
+            "social": {
+              "diff": 0.041,
+              "p": 0.68813049394108,
+              "clear": false
+            }
+          }
+        },
+        "Married|Single": {
+          "small_n": false,
+          "areas": {
+            "exam_sleep": {
+              "diff": 0.116,
+              "p": 0.39704621455348443,
+              "clear": false
+            },
+            "study_difficulty": {
+              "diff": 0.026,
+              "p": 0.9047089432694752,
+              "clear": false
+            },
+            "financial": {
+              "diff": 0.365,
+              "p": 0.04355432005705658,
+              "clear": false
+            },
+            "social": {
+              "diff": -0.041,
+              "p": 0.68813049394108,
+              "clear": false
+            }
+          }
+        }
+      }
+    }
+  }
+}
