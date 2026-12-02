@@ -496,8 +496,8 @@ def render_topnav(pages: list, current) -> None:
     with st.container(key="topnav"):
         st.markdown(
             '<div class="ssc-brand"><span class="ssc-brand-dot">' + icon("eco", 20) + "</span>"
-            '<div class="ssc-brand-text"><span class="ssc-brand-name">SSC</span>'
-            '<span class="ssc-brand-sub">student stress check</span></div></div>',
+            '<div class="ssc-brand-text"><span class="ssc-brand-name">Student Stress Check</span>'
+            '<span class="ssc-brand-sub">Wellbeing &amp; Reflection Tool</span></div></div>',
             unsafe_allow_html=True,
         )
         with st.container(key="navpills"):
