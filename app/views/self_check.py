@@ -117,18 +117,10 @@ if not st.session_state.stress_check_started:
         )
     st.stop()
 
-
 # ---- Assessment View -----------------------------------------------------------------
 with st.container(key="ssc_test"):
-    top_l, top_r = st.columns([3, 2], vertical_alignment="center")
-    with top_l:
-        with st.container(key="back_top"):
-            st.button("← Back to Main Dashboard", on_click=back_to_tree, key="back_to_tree_top")
-    with top_r:
-        st.markdown(
-            f'<div class="ssc-right"><span class="ssc-badge">University Survey Reference: N = {ref["n_respondents"]}</span></div>',
-            unsafe_allow_html=True,
-        )
+    with st.container(key="back_top"):
+        st.button("← Back to Main Dashboard", on_click=back_to_tree, key="back_to_tree_top")
 
     answers = [st.session_state.get(k) for k in ITEM_KEYS]
     active_preset = next((g for g, vals in PRESET_ANSWERS.items() if answers == vals), None)
