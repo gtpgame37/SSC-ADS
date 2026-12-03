@@ -288,17 +288,43 @@ body.ssc-js-particles .ssc-spore { display: none; }
 .st-key-tree_hero:has(button:focus-visible) { outline: 3px solid var(--primary); outline-offset: 6px; }
 
 .ssc-tree-aura {
-  width: 208px; height: 208px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px auto;
-  background: radial-gradient(circle, rgba(181, 226, 201, 0.45) 0%, rgba(233, 240, 234, 0.16) 65%, transparent 100%);
+  width: 216px;
+  height: 216px;
+  min-width: 216px;
+  max-width: 216px;
+  min-height: 216px;
+  max-height: 216px;
+  aspect-ratio: 1 / 1;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px auto;
+  background: radial-gradient(circle, rgba(181, 226, 201, 0.42) 0%, rgba(233, 240, 234, 0.14) 65%, transparent 100%);
+  border: 1px solid var(--card-border);
   animation: sscPulseAura 3.4s ease-in-out infinite;
   transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease;
 }
-.ssc-tree-aura img { width: 144px; height: 144px; transform-origin: 70px 122px; animation: sscSway 4.8s ease-in-out infinite; }
+.ssc-tree-aura img {
+  width: 144px;
+  height: 144px;
+  object-fit: contain;
+  transform-origin: 70px 122px;
+  animation: sscSway 4.8s ease-in-out infinite;
+}
 .st-key-tree_hero:hover .ssc-tree-aura { transform: scale(1.07); box-shadow: 0 20px 48px rgba(37, 78, 59, 0.24), 0 0 0 12px rgba(181, 226, 201, 0.35); animation-play-state: paused; }
 .st-key-tree_hero:active .ssc-tree-aura { transform: scale(0.98); }
 @keyframes sscPulseAura {
   0%, 100% { box-shadow: 0 12px 32px rgba(37, 78, 59, 0.14), 0 0 0 0 rgba(37, 78, 59, 0.22); }
   50%      { box-shadow: 0 18px 42px rgba(37, 78, 59, 0.2), 0 0 0 16px rgba(37, 78, 59, 0); }
+}
+@keyframes sscSway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+.ssc-cue-wrap { display: flex; justify-content: center; margin-bottom: 20px; }
+.ssc-cue {
+  display: inline-flex; align-items: center; gap: 8px; background: var(--pill-bg); color: var(--on-surface) !important; border: 1px solid var(--pill-border);
+  padding: 8px 16px; border-radius: 9999px; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px rgba(22, 29, 26, 0.08);
+  transition: background-color 160ms ease, color 160ms ease; animation: sscBob 2.4s ease-in-out infinite;
 }
 @keyframes sscSway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
 .ssc-cue-wrap { display: flex; justify-content: center; margin-bottom: 20px; }
