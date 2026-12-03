@@ -224,6 +224,15 @@ body.ssc-js-particles .ssc-spore { display: none; }
 [data-testid="stMainBlockContainer"] [data-testid="stMarkdownContainer"] strong {
   color: var(--on-surface);
 }
+[data-testid="stMainBlockContainer"] h1 a,
+[data-testid="stMainBlockContainer"] h2 a,
+[data-testid="stMainBlockContainer"] h3 a,
+.ssc-hero-title a,
+[data-testid="stHeaderActionElements"],
+[data-testid="stHeadingActionElements"] {
+  display: none !important;
+  visibility: hidden !important;
+}
 @media (max-width: 640px) { .ssc-h1, [data-testid="stMainBlockContainer"] h1 { font-size: 24px; line-height: 32px; letter-spacing: -0.4px; } }
 
 /* ---- Notice ---------------------------------------------------------------------- */
